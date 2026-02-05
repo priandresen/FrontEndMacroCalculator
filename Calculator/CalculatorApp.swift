@@ -8,10 +8,14 @@
 import SwiftUI
 
 @main
-struct CalculatorApp: App {
+struct MacroCalculatorApp: App {
+    @StateObject private var appState = AppState()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environmentObject(appState)
         }
     }
 }
+
