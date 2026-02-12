@@ -5,125 +5,6 @@
 //  Created by Priscilla Andresen on 2/4/26.
 //
 
-//
-//import SwiftUI
-//import Charts
-//
-//struct MacroDonutChart: View {
-//    let title: String
-//    let consumed: Int
-//    let target: Int
-//    let unit: String
-//    
-//    private var remaining: Int {
-//        max(target - consumed, 0)
-//    }
-//    
-//    private var isOver: Bool {
-//        consumed > target && target > 0
-//    }
-//    
-//    private var progress: Double {
-//        guard target > 0 else { return 0 }
-//        return min(Double(consumed) / Double(target), 1)
-//    }
-//    
-//    var body: some View {
-//        
-//        VStack(spacing: 10) {
-//            
-//            ZStack {
-//                Chart {
-//                    // Consumed
-//                    SectorMark(
-//                        angle: .value("Consumed", min(consumed, target)),
-//                        innerRadius: .ratio(0.65),
-//                        angularInset: 1
-//                    )
-//                    .foregroundStyle(.blue)
-//                    
-//                    if remaining > 0 {
-//                        SectorMark(
-//                            angle: .value("Remaining", remaining),
-//                            innerRadius: .ratio(0.65),
-//                            angularInset: 1
-//                        )
-//                        .foregroundStyle(.gray.opacity(0.25))
-//                    }
-//                }
-//                .chartLegend(.hidden)
-//                .frame(width: 120, height: 120)
-//                
-//                // Center label
-//                VStack(spacing: 2) {
-//                    
-//                    if target > 0 {
-//                        Text(subtitleText)
-//                            .font(.caption2)
-//                            .foregroundStyle(isOver ? .red : .secondary)
-//                            .multilineTextAlignment(.center)
-//                    }
-//                }
-//                
-//                VStack(spacing: 2) {
-//                    Text(title)
-//                        .font(.headline)
-//                        .foregroundStyle(.primary)
-//                    
-//                    Text("\(consumed) / \(target) \(unit)")
-//                        .font(.subheadline)
-//                        .monospacedDigit()
-//                        .foregroundStyle(.secondary)
-//                }
-//            }
-//            .padding(.vertical, 12)
-//            .padding(.horizontal, 16)
-//            .background(
-//                RoundedRectangle(cornerRadius: 16, style: .continuous)
-//                    .fill(Color(.systemBackground))
-//            )
-//            .shadow(radius: 8)
-//        }
-//                    
-//                    
-////                Spacer()
-////                    
-////                Text(title)
-////                    .font(.headline)
-////                    .foregroundStyle(.primary)
-////                
-////                Text("\(consumed) / \(target) \(unit)")
-////                    .font(.subheadline)
-////                    .monospacedDigit()
-////            
-////                }
-////                .padding(.vertical, 12)
-////                .padding(.horizontal, 20)
-////                .background(
-////                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-////                        .fill(Color(.systemBackground))
-////                )
-////                .shadow(radius: 8)
-////            }
-//////        .background(
-//////                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-//////                        .fill(Color(.systemBackground))
-//////                )
-//////                .shadow(radius: 8)
-////    
-////}
-//    
-//    private var subtitleText: String {
-//        if isOver {
-//            return "\(consumed - target) \(unit) over"
-//        } else {
-//            return "\(remaining) \(unit) left"
-//        }
-//    }
-//}
-
-
-
 import SwiftUI
 import Charts
 
@@ -139,7 +20,7 @@ struct MacroDonutChart: View {
     var body: some View {
         VStack(spacing: 10) {
 
-            // Donut + center label (ONLY these belong in the ZStack)
+            // Donut + center label
             ZStack {
                 Chart {
                     SectorMark(
@@ -169,7 +50,7 @@ struct MacroDonutChart: View {
                 }
             }
 
-            // ✅ Outside text (NOT in the ZStack)
+            //Outside text
             VStack(spacing: 2) {
                 Text(title)
                     .font(.headline)
@@ -198,8 +79,6 @@ struct MacroDonutChart: View {
         }
     }
 }
-
-
 
 
 

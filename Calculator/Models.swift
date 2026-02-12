@@ -136,6 +136,10 @@ struct AddFoodRequestDTO: Encodable {
 }
 
 
+struct UpdateFoodLogDTO: Codable, Sendable {
+    var servingSize: Double?
+}
+
 
 struct FoodLogDTO: Decodable, Identifiable {
     let id: Int64
@@ -183,6 +187,7 @@ enum DateFormatters {
     }()
 }
 
+
 // Drafts
 
 struct UserProfileDraft: Equatable, Sendable {
@@ -209,9 +214,54 @@ struct UserProfileDraft: Equatable, Sendable {
             bodyFatPercentageText: p.bodyFatPercentage.map(Self.formatNumber) ?? ""
         )
     }
-
+    
+    
     private static func formatNumber(_ x: Double) -> String {
         let s = String(format: "%.2f", x)
         return s
+    }
+}
+
+struct FoodLogDraft: Equatable, Sendable {
+
+    var id: Int64
+    var usdaId: Int64?
+    var name: String
+    var brand: String?
+    var servingSize: Double
+    var servingUnit: String
+
+    var calories: Int
+    var proteinG: Int
+    var carbsG: Int
+    var fatG: Int
+
+    static func fromFoodLog(_ f: FoodLogDTO) -> FoodLogDraft {
+        FoodLogDraft(
+            id: f.id,
+            usdaId: f.usdaId,
+            name: f.name,
+            brand: f.brand,
+            servingSize: f.servingSize,
+            servingUnit: f.servingUnit,
+            calories: f.calories,
+            proteinG: f.proteinG,
+            carbsG: f.carbsG,
+            fatG: f.fatG
+        )
+    }
+}
+
+extension FoodLogDraft {
+
+    var servingSizeText: String {
+        get { String(format: "%.2f", servingSize) }
+        set {
+            let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
+
+            if let v = Double(trimmed), v > 0 {
+                servingSize = v
+            }
+        }
     }
 }

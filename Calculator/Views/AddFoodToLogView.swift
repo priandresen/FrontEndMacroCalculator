@@ -77,7 +77,7 @@ struct AddFoodToLogView: View {
                                 .foregroundStyle(.secondary)
                         }
 
-                        // You can still show USDA baseline macros as reference if you want:
+                        // show USDA baseline
                         macroRow("Calories (USDA)", details.calories, unit: "kcal")
                         macroRow("Protein (USDA)", details.protein, unit: "g")
                         macroRow("Carbs (USDA)", details.carbs, unit: "g")

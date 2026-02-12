@@ -90,11 +90,18 @@ struct DiaryView: View {
                     } else {
                         Section("Foods") {
                             ForEach(log.foodLogs, id: \.id) { item in
-                                foodRow(item)
+                                NavigationLink {
+                                    EditFoodLogView(foodLogId: item.id)
+                                } label: {
+                                    foodRow(item)
+                                }
                             }
-                            .onDelete { indexSet in
-                                delete(indexSet: indexSet, log: log)
-                            }
+//                            ForEach(log.foodLogs, id: \.id) { item in
+//                                foodRow(item)
+//                            }
+//                            .onDelete { indexSet in
+//                                delete(indexSet: indexSet, log: log)
+//                            }
                         }
 
                         Section("Totals") {

@@ -139,6 +139,29 @@ struct APIClient {
         try await sendNoContent(req)
     }
     
+    func patchFoodLog(
+        userId: Int64,
+        dailyLogId: Int64,
+        foodLogId: Int64,
+        payload: UpdateFoodLogDTO
+    ) async throws {
+        let url = baseURL
+            .appendingPathComponent("user-profile")
+            .appendingPathComponent(String(userId))
+            .appendingPathComponent("daily-logs")
+            .appendingPathComponent(String(dailyLogId))
+            .appendingPathComponent("foods")
+            .appendingPathComponent(String(foodLogId))
+
+        var req = URLRequest(url: url)
+        req.httpMethod = "PATCH"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try encode(payload)
+
+        try await sendNoContent(req)
+    }
+
+    
     func deleteFoodLog(userId: Int64, dailyLogId: Int64, foodLogId: Int64) async throws {
         let url = baseURL
             .appendingPathComponent("user-profile")
@@ -164,15 +187,16 @@ struct APIClient {
         _ = try await send(req, decodeTo: EmptyResponse.self)
     }
 
- 
     func patchUserProfile(id: Int64, payload: UpdateUserProfileDTO) async throws {
         let url = baseURL.appendingPathComponent("user-profile").appendingPathComponent(String(id))
         var req = URLRequest(url: url)
         req.httpMethod = "PATCH"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try encode(payload)
-        _ = try await send(req, decodeTo: EmptyResponse.self)
+
+        try await sendNoContent(req)
     }
+
 
     // MARK: - Core send
 

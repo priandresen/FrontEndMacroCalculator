@@ -128,6 +128,46 @@ final class AppState: ObservableObject {
         }
     }
     
+    func patchFoodLog(using draft: FoodLogDraft) async {
+        guard let userId else {
+            alertMessage = "Missing user id."
+            return
+        }
+        guard let log = dailyLog, let dailyLogId = log.id else {
+            alertMessage = "Missing daily log id."
+            return
+        }
+
+        // Find the “current” FoodLogDTO in the selected day (source of truth)
+        guard let current = log.foodLogs.first(where: { $0.id == draft.id }) else {
+            alertMessage = "Food log not found in selected day."
+            return
+        }
+
+        let patch = FoodPatchBuilder.buildPatch(current: current, draft: draft)
+        if patch.isEmpty {
+            alertMessage = "No changes to save."
+            return
+        }
+
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            try await api.patchFoodLog(
+                userId: userId,
+                dailyLogId: dailyLogId,
+                foodLogId: draft.id,
+                payload: patch.payload
+            )
+
+            // Source of truth: refetch the day
+            dailyLog = try await api.getDailyLog(userId: userId, date: selectedLogDate)
+        } catch {
+            alertMessage = error.localizedDescription
+        }
+    }
+
     
     // Search food
     
@@ -227,7 +267,7 @@ final class AppState: ObservableObject {
 
             do {
                 try await api.deleteFoodLog(userId: userId, dailyLogId: dailyLogId, foodLogId: foodLogId)
-                // ✅ Source of truth: refetch that day
+                
                 dailyLog = try await api.getDailyLog(userId: userId, date: selectedLogDate)
             } catch {
                 alertMessage = error.localizedDescription
@@ -240,6 +280,26 @@ final class AppState: ObservableObject {
 
 }
 // MARK: - Patch builder
+
+private enum FoodPatchBuilder {
+    struct PatchResult {
+        let payload: UpdateFoodLogDTO
+        let isEmpty: Bool
+    }
+
+    static func buildPatch(current: FoodLogDTO, draft: FoodLogDraft) -> PatchResult {
+        var payload = UpdateFoodLogDTO()
+
+        // Only send servingSize if it changed and is valid
+        if draft.servingSize > 0, draft.servingSize != current.servingSize {
+            payload.servingSize = draft.servingSize
+        }
+
+        let empty = (payload.servingSize == nil)
+        return PatchResult(payload: payload, isEmpty: empty)
+    }
+}
+
 
 private enum PatchBuilder {
     struct PatchResult {

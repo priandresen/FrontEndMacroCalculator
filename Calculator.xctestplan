@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "AA5100BB-83F6-45AE-825C-4DA1C897BDC5",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Calculator.xcodeproj",
+      "identifier" : "0CEBEB182F2B05D400BF966F",
+      "name" : "Calculator"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:Calculator.xcodeproj",
+        "identifier" : "0CEBEB252F2B05D600BF966F",
+        "name" : "CalculatorTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:Calculator.xcodeproj",
+        "identifier" : "0CEBEB2F2F2B05D600BF966F",
+        "name" : "CalculatorUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

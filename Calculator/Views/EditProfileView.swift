@@ -50,32 +50,36 @@ struct EditUserView: View {
                     }
 
                     Section {
-                        Button {
-                            Task {
-                                guard let draft else { return }
-                                await appState.patchUser(using: draft)
-                                // After patch, AppState performs GET refresh. Then we can dismiss.
+                        HStack {
+                            Button {
+                                Task {
+                                    guard let draft else { return }
+                                    await appState.patchUser(using: draft)
+                                    
+                                    dismiss()
+                                }
+                            } label: {
+                                HStack {
+                                    Spacer()
+                                    Text(appState.isLoading ? "Saving..." : "Save Changes")
+                                    Spacer()
+                                }
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .disabled(appState.isLoading)
+                            
+                            Button(role: .cancel) {
                                 dismiss()
+                            } label: {
+                                HStack {
+                                    Spacer()
+                                    Text("Cancel")
+                                    Spacer()
+                                }
                             }
-                        } label: {
-                            HStack {
-                                Spacer()
-                                Text(appState.isLoading ? "Saving..." : "Save Changes")
-                                Spacer()
-                            }
+                            .buttonStyle(.bordered)
+                            .disabled(appState.isLoading)
                         }
-                        .disabled(appState.isLoading)
-
-                        Button(role: .cancel) {
-                            dismiss()
-                        } label: {
-                            HStack {
-                                Spacer()
-                                Text("Cancel")
-                                Spacer()
-                            }
-                        }
-                        .disabled(appState.isLoading)
                     }
                 }
             } else {

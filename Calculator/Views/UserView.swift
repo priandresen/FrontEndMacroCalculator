@@ -21,7 +21,7 @@ struct UserView: View {
                         LabeledContent("ID", value: String(profile.id))
                         LabeledContent("Name", value: profile.name)
                         LabeledContent("Sex", value: profile.sex.displayName)
-                        LabeledContent("DOB", value: profile.dateOfBirth)
+                        LabeledContent("Date of Birth", value: profile.dateOfBirth)
                     }
 
                     Section("Body") {
@@ -49,20 +49,11 @@ struct UserView: View {
                     }
                 }
             } else {
-                // Should not happen because RootView gates, but safe anyway
+                //safegate
                 ContentUnavailableView("Not logged in", systemImage: "person", description: Text("Log in to view and edit your profile."))
             }
         }
         .navigationTitle("User")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    Task { await appState.refreshFromServer() }
-                } label: {
-                    Image(systemName: "arrow.clockwise")
-                }
-                .disabled(appState.isLoading || appState.userId == nil)
-            }
-        }
+
     }
 }

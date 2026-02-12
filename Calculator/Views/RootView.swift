@@ -20,7 +20,6 @@ struct RootView: View {
             } else {
                 MainTabView()
                     .task {
-                        // Refresh when entering the main app (server is source of truth)
                         await appState.refreshFromServer()
                     }
             }
