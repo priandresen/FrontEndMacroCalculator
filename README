@@ -1,0 +1,34 @@
+FrontEnd Macro Calculator is an iOS application built in Swift that allows users to calculate their daily macronutrient needs such as calories, proteins, carbohydrates, and fats. The app collects user information (e.g., weight, activity level, goals) and computes a personalized macro breakdown. It includs UI layout, user input handling, testing, and networking.
+
+Dependencies
+
+Xcode (latest supported version) — iOS development environment
+
+Swift — Programming language
+
+UIKit — For building user interface elements
+
+XCTest — For unit and UI testing support
+
+## SETUP
+
+1. Clone the Repository
+git clone https://github.com/priandresen/FrontEndMacroCalculator.git
+
+2. Open in Xcode
+
+In the project directory, open the Calculator.xcodeproj file with Xcode.
+
+3. Choose a Target
+
+Select an iOS simulator (e.g., iPhone 17) or a connected iPhone device in Xcode.
+
+4. Build and Run
+
+Press the Run (▶️) button in Xcode’s toolbar to compile and launch the app.
+
+Notes
+
+The app currently computes macros on the device rather than relying on an external backend:
+
+https://github.com/priandresen/MacroCalculator
